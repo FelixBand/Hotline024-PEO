@@ -39,9 +39,6 @@ game.startHScriptsNamed('scripts/config/StageConfig.hx');
 if (getModSetting('h024ScoreCounter', getVar('currentModDirectory')))
 game.startHScriptsNamed('scripts/config/ScoreCounter.hx');
 
-if (getModSetting('h024PauseMenu', getVar('currentModDirectory')))
-game.startHScriptsNamed('scripts/config/PauseSubstate.hx');
-
 if (getModSetting('h024GameOver', getVar('currentModDirectory')))
 game.startHScriptsNamed('scripts/config/GameOver.hx');
 
@@ -49,17 +46,7 @@ if (getModSetting('h024PauseMusic', getVar('currentModDirectory')) != 'ClientPre
 ClientPrefs.data.pauseMusic = getModSetting('h024PauseMusic', getVar('currentModDirectory'));
 
 if (PlayState.SONG.player2 == 'nikku') {
-	if (getModSetting('h024NikkuStyleMenu', getVar('currentModDirectory'))) {
-		if (!PlayState.seenCutscene) {
-			game.startHScriptsNamed('scripts/config/NikkuStyleSubstate.hx');
-		} else {
-			if (FlxG.save.data.nikkuStyle != null && !PlayState.chartingMode) {
-				PlayState.SONG.player2 = FlxG.save.data.nikkuStyle;
-			}
-		}	
-	} else {
-		if (!PlayState.chartingMode) PlayState.SONG.player2 = Paths.formatToSongPath(getModSetting('h024NikkuStyle', getVar('currentModDirectory')));
-	}
+	if (!PlayState.chartingMode) PlayState.SONG.player2 = Paths.formatToSongPath(getModSetting('h024NikkuStyle', getVar('currentModDirectory')));
 
 	Paths.clearUnusedMemory();
 }

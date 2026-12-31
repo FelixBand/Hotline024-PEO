@@ -4,14 +4,14 @@
 		"name": "Hotline Score Counter",
 		"type": "bool",
 		"description": "If unchecked, the H024 Score Counter is disabled\n(This action may improve performance).",
-		"value": true
+		"value": false
 	},
 	{
 		"save": "h024NikkuStyleMenu",
 		"name": "Nikku Style Menu",
 		"type": "bool",
 		"description": "if unchecked, the Nikku Style Menu is disabled\n(If you have performance problems, you can activate the 'Low Quality' option).",
-		"value": true
+		"value": false
 	},
 	{
 		"save": "h024NikkuStyle",
@@ -28,7 +28,7 @@
 		"name": "Hotline Pause Menu",
 		"type": "bool",
 		"description": "if unchecked, the H024 Pause Menu is disabled\n(If you have performance problems, you can activate the 'Low Quality' option).",
-		"value": true
+		"value": false
 	},
 	{
 		"save": "h024PauseMusic",
@@ -45,7 +45,7 @@
 		"name": "Hotline Game Over",
 		"type": "bool",
 		"description": "if unchecked, the H024 Game Over is disabled.\n(if checked, you have a 1 in 100 chance of seeing something... 'special')",
-		"value": true
+		"value": false
 	}
 ]
 

@@ -26,6 +26,7 @@ function onCreate() {
     cutsceneGroup.cameras = [getVar('camCutscene')];
 
     bg = new FlxBackdrop(Paths.image(dir + 'background'), 0x01);
+    bg.antialiasing = false;
     bg.scale.set(3, 3);
     bg.updateHitbox();
     bg.screenCenter();
@@ -33,6 +34,7 @@ function onCreate() {
     cutsceneGroup.add(bg);
 
     floor = new FlxBackdrop(Paths.image(dir + 'ground'), 0x01);
+    floor.antialiasing = false;
     floor.scale.set(bg.scale.x, bg.scale.y);
     floor.updateHitbox();
     floor.screenCenter();
@@ -41,18 +43,21 @@ function onCreate() {
     cutsceneGroup.add(floor);
 
     exe = new FlxSprite().loadGraphic(Paths.image(dir + 'exe'));
+    exe.antialiasing = false;
     exe.scale.set(5, 5);
     exe.updateHitbox();
     exe.screenCenter(0x10);
     cutsceneGroup.add(exe);
 
     nikku = new FlxSprite().loadGraphic(Paths.image(dir + 'nikku'));
+    nikku.antialiasing = false;
     nikku.scale.set(4, 4);
     nikku.updateHitbox();
     nikku.screenCenter();
     cutsceneGroup.add(nikku);
 
     plants = new FlxBackdrop(Paths.image(dir + 'leaves'), 0x01);
+    plants.antialiasing = false;
     plants.scale.set(floor.scale.x * 2, floor.scale.y * 2);
     plants.updateHitbox();
     plants.screenCenter();
@@ -61,6 +66,7 @@ function onCreate() {
     cutsceneGroup.add(plants);
 
     flash = new FlxSprite().makeGraphic(1, 1);
+    flash.antialiasing = false;
     flash.scale.set(FlxG.width, FlxG.height);
     flash.updateHitbox();
     flash.screenCenter(0x10);
@@ -68,12 +74,13 @@ function onCreate() {
     if (ClientPrefs.data.flashing) cutsceneGroup.add(flash);
 
     col = new FlxSprite().makeGraphic(1, 1);
+    col.antialiasing = false;
     col.scale.set(FlxG.width, FlxG.height);
     col.updateHitbox();
     col.screenCenter(0x10);
     col.color = FlxColor.BLACK;
     cutsceneGroup.add(col);
-    
+
     return;
 }
 
@@ -82,7 +89,7 @@ function onEvent(name, value1, value2) {
         resetAnimation();
 
         cutscene = new CutsceneHandler();
-        
+
         cutscene.endTime = 6.5 / game.playbackRate;
 
         cutscene.onStart = function() {
@@ -93,25 +100,41 @@ function onEvent(name, value1, value2) {
 
             FlxFlicker.flicker(flash, 0.001, 0.0001, false);
 
-            twnArray[0] = FlxTween.tween(col, {alpha: 0}, 0.2 / game.playbackRate);
+            twnArray[0] = FlxTween.tween(
+                col,
+                {alpha: 0},
+                0.2 / game.playbackRate
+            );
 
-            twnArray[1] = FlxTween.tween(exe, {x: nikku.x}, 8 / game.playbackRate);
+            twnArray[1] = FlxTween.tween(
+                exe,
+                {x: nikku.x},
+                8 / game.playbackRate
+            );
 
-            twnArray[2] = FlxTween.tween(exe, {y: exe.y - 10}, 0.16 / game.playbackRate, {
-                ease: FlxEase.smoothStepInOut,
-                type: LuaUtils.getTweenTypeByString('pingpong'),
-                onUpdate: () -> {
-                    nikku.y = exe.y - 50;
+            twnArray[2] = FlxTween.tween(
+                exe,
+                {y: exe.y - 10},
+                0.16 / game.playbackRate,
+                {
+                    ease: FlxEase.smoothStepInOut,
+                    type: LuaUtils.getTweenTypeByString('pingpong'),
+                    onUpdate: () -> {
+                        nikku.y = exe.y - 50;
+                    }
                 }
-            });
-
+            );
         };
 
         cutscene.timer(6.3 / game.playbackRate, function() {
-            FlxFlicker.flicker(flash, 0.5 / game.playbackRate, 0.04 / game.playbackRate);
+            FlxFlicker.flicker(
+                flash,
+                0.5 / game.playbackRate,
+                0.04 / game.playbackRate
+            );
         });
 
-        cutscene.finishCallback = function() {		 
+        cutscene.finishCallback = function() {
             FlxG.camera.visible = true;
             game.camHUD.visible = true;
 
@@ -133,7 +156,9 @@ function resetAnimation() {
         }
     }
 
-    if (FlxFlicker.isFlickering(flash)) FlxFlicker.stopFlickering(flash);
+    if (FlxFlicker.isFlickering(flash)) {
+        FlxFlicker.stopFlickering(flash);
+    }
 
     exe.screenCenter(0x10);
     exe.x = -exe.width;

@@ -26,48 +26,73 @@ function onCreate() {
     cutsceneGroup.cameras = [getVar('camCutscene')];
 
     nikku_b = new FlxSprite().loadGraphic(Paths.image(dir + '1'));
+    nikku_b.antialiasing = false;
     cutsceneGroup.add(nikku_b);
 
     nikku_h = new FlxSprite().loadGraphic(Paths.image(dir + '2'));
+    nikku_h.antialiasing = false;
     cutsceneGroup.add(nikku_h);
 
     dialog_box = new FlxSprite().loadGraphic(Paths.image(dir + '3'));
+    dialog_box.antialiasing = false;
     cutsceneGroup.add(dialog_box);
 
     sans_text = new FlxSprite().loadGraphic(Paths.image(dir + '4'));
+    sans_text.antialiasing = false;
     cutsceneGroup.add(sans_text);
 
     buttons = new FlxSprite().loadGraphic(Paths.image(dir + '5'));
+    buttons.antialiasing = false;
     cutsceneGroup.add(buttons);
 
     toby_dog = new FlxSprite();
     toby_dog.frames = Paths.getSparrowAtlas(dir + '6');
+    toby_dog.antialiasing = false;
     toby_dog.animation.addByPrefix('idle', 'Toby Dog', 5, true);
     cutsceneGroup.add(toby_dog);
 
     flash = new FlxSprite().makeGraphic(1, 1, FlxColor.WHITE);
+    flash.antialiasing = false;
     flash.scale.set(FlxG.width, FlxG.height);
     flash.screenCenter();
-    if (ClientPrefs.data.flashing) cutsceneGroup.add(flash);
+
+    if (ClientPrefs.data.flashing) {
+        cutsceneGroup.add(flash);
+    }
 
     return;
 }
 
 var twn:FlxTween = null;
 var twn_alpha:FlxTween = null;
+
 function onEvent(name, value1, value2) {
     if (name == 'Fandomania Cutscene Flash') {
         resetAnimation();
 
         FlxG.camera.alpha = 0;
-
         flash.alpha = 1;
 
-        if (twn_alpha != null && twn_alpha.active) twn_alpha.cancel();
-        twn_alpha = FlxTween.tween(game.camHUD, {alpha: 0}, (Conductor.crochet / 1000) * 2 / game.playbackRate, {ease: FlxEase.quartOut});
+        if (twn_alpha != null && twn_alpha.active) {
+            twn_alpha.cancel();
+        }
 
-        if (twn != null && twn.active) twn.cancel();
-        twn = FlxTween.tween(flash, {alpha: 0}, (Conductor.crochet / 1000) / game.playbackRate);
+        twn_alpha = FlxTween.tween(
+            game.camHUD,
+            {alpha: 0},
+            (Conductor.crochet / 1000) * 2 / game.playbackRate,
+            {ease: FlxEase.quartOut}
+        );
+
+        if (twn != null && twn.active) {
+            twn.cancel();
+        }
+
+        twn = FlxTween.tween(
+            flash,
+            {alpha: 0},
+            (Conductor.crochet / 1000) / game.playbackRate
+        );
 
         add(cutsceneGroup);
 
@@ -78,47 +103,94 @@ function onEvent(name, value1, value2) {
     if (name == 'Fandomania Cutscene Start') {
         if (!cutsceneInit) return;
 
-        if (!cutsceneStart) resetAnimation();
+        if (!cutsceneStart) {
+            resetAnimation();
+        }
 
         cutscene = new CutsceneHandler();
 
         cutsceneStart = false;
-        
+
         cutscene.endTime = 7.5 / game.playbackRate;
 
         cutscene.onStart = function() {
             nikku_b.alpha = nikku_h.alpha = 0;
 
-            twnArray[0] = FlxTween.num(-5, 5, (Conductor.crochet / 1000) * 1.5 / game.playbackRate, {
-                type: LuaUtils.getTweenTypeByString('pingpong'),
-                onUpdate: () -> {
-                    nikku_b.y = nikku_h.y = ((FlxG.height - nikku_b.height) / 2) + twnArray[0].value;
-        
-                    nikku_b.offset.y = twnArray[0].value * 1.35;
-                    nikku_h.offset.y = twnArray[0].value * 1.15;
-                }
-            });
-        
-            twnArray[1] = FlxTween.tween(nikku_b, {alpha: 1}, 5 / game.playbackRate, {startDelay: 0.2});
-            twnArray[2] = FlxTween.tween(nikku_h, {alpha: 1}, 5 / game.playbackRate, {startDelay: 0.2});
+            twnArray[0] = FlxTween.num(
+                -5,
+                5,
+                (Conductor.crochet / 1000) * 1.5 / game.playbackRate,
+                {
+                    type: LuaUtils.getTweenTypeByString('pingpong'),
+                    onUpdate: () -> {
+                        nikku_b.y = nikku_h.y =
+                            ((FlxG.height - nikku_b.height) / 2) + twnArray[0].value;
 
-            twnArray[3] = FlxTween.tween(nikku_b.scale, {x: 3, y: 3}, 8 / game.playbackRate);
-            twnArray[4] = FlxTween.tween(nikku_h.scale, {x: 3, y: 3}, 8 / game.playbackRate);
-
-            twnArray[5] = FlxTween.tween(dialog_box.offset, {y: -560}, 1.5 / game.playbackRate, {
-                onUpdate: () -> {
-                    sans_text.offset.y = dialog_box.offset.y;
+                        nikku_b.offset.y = twnArray[0].value * 1.35;
+                        nikku_h.offset.y = twnArray[0].value * 1.15;
+                    }
                 }
-            });
-            
-            twnArray[6] = FlxTween.tween(dialog_box, {angle: -25}, 3 / game.playbackRate, {
-                onUpdate: () -> {
-                    sans_text.angle = dialog_box.angle;
-                }
-            });
+            );
 
-            twnArray[7] = FlxTween.tween(buttons.offset, {y: -450}, 1 / game.playbackRate);
-            twnArray[8] = FlxTween.tween(buttons, {angle: 25}, 2 / game.playbackRate);
+            twnArray[1] = FlxTween.tween(
+                nikku_b,
+                {alpha: 1},
+                5 / game.playbackRate,
+                {startDelay: 0.2}
+            );
+
+            twnArray[2] = FlxTween.tween(
+                nikku_h,
+                {alpha: 1},
+                5 / game.playbackRate,
+                {startDelay: 0.2}
+            );
+
+            twnArray[3] = FlxTween.tween(
+                nikku_b.scale,
+                {x: 3, y: 3},
+                8 / game.playbackRate
+            );
+
+            twnArray[4] = FlxTween.tween(
+                nikku_h.scale,
+                {x: 3, y: 3},
+                8 / game.playbackRate
+            );
+
+            twnArray[5] = FlxTween.tween(
+                dialog_box.offset,
+                {y: -560},
+                1.5 / game.playbackRate,
+                {
+                    onUpdate: () -> {
+                        sans_text.offset.y = dialog_box.offset.y;
+                    }
+                }
+            );
+
+            twnArray[6] = FlxTween.tween(
+                dialog_box,
+                {angle: -25},
+                3 / game.playbackRate,
+                {
+                    onUpdate: () -> {
+                        sans_text.angle = dialog_box.angle;
+                    }
+                }
+            );
+
+            twnArray[7] = FlxTween.tween(
+                buttons.offset,
+                {y: -450},
+                1 / game.playbackRate
+            );
+
+            twnArray[8] = FlxTween.tween(
+                buttons,
+                {angle: 25},
+                2 / game.playbackRate
+            );
 
             nikku_b.visible = nikku_h.visible = true;
         };
@@ -131,22 +203,41 @@ function onEvent(name, value1, value2) {
         cutscene.timer(0.5 / game.playbackRate, function() {
             dialog_box.scale.x = 0;
         });
-    
+
         cutscene.timer(5.18 / game.playbackRate, function() {
-            FlxFlicker.flicker(nikku_b, (Conductor.crochet / 1000) / game.playbackRate, (Conductor.crochet / 1000) / 2 / game.playbackRate, false);
-            FlxFlicker.flicker(nikku_h, (Conductor.crochet / 1000) / game.playbackRate, (Conductor.crochet / 1000) / 2 / game.playbackRate, false, true, () -> {
-                toby_dog.animation.play('idle', true);
-                toby_dog.visible = true;
-            });
+            FlxFlicker.flicker(
+                nikku_b,
+                (Conductor.crochet / 1000) / game.playbackRate,
+                (Conductor.crochet / 1000) / 2 / game.playbackRate,
+                false
+            );
+
+            FlxFlicker.flicker(
+                nikku_h,
+                (Conductor.crochet / 1000) / game.playbackRate,
+                (Conductor.crochet / 1000) / 2 / game.playbackRate,
+                false,
+                true,
+                () -> {
+                    toby_dog.animation.play('idle', true);
+                    toby_dog.visible = true;
+                }
+            );
         });
 
         cutscene.timer(7.2 / game.playbackRate, function() {
-            if (FlxFlicker.isFlickering(toby_dog)) FlxFlicker.stopFlickering(toby_dog);
+            if (FlxFlicker.isFlickering(toby_dog)) {
+                FlxFlicker.stopFlickering(toby_dog);
+            }
 
-            FlxFlicker.flicker(toby_dog, (Conductor.crochet / 1000) / game.playbackRate, (Conductor.stepCrochet / 1000) / 2 / game.playbackRate);
+            FlxFlicker.flicker(
+                toby_dog,
+                (Conductor.crochet / 1000) / game.playbackRate,
+                (Conductor.stepCrochet / 1000) / 2 / game.playbackRate
+            );
         });
 
-        cutscene.finishCallback = function() {		 
+        cutscene.finishCallback = function() {
             cutsceneInit = false;
 
             FlxG.camera.alpha = 1;
@@ -170,15 +261,20 @@ function resetAnimation() {
         cutscene = null;
     }
 
-    for (twn in twnArray) {    
+    for (twn in twnArray) {
         if (twn != null && twn.active) {
             twn.cancel();
             twn = null;
         }
     }
 
-    if (FlxFlicker.isFlickering(nikku_b)) FlxFlicker.stopFlickering(nikku_b);
-    if (FlxFlicker.isFlickering(nikku_h)) FlxFlicker.stopFlickering(nikku_h);
+    if (FlxFlicker.isFlickering(nikku_b)) {
+        FlxFlicker.stopFlickering(nikku_b);
+    }
+
+    if (FlxFlicker.isFlickering(nikku_h)) {
+        FlxFlicker.stopFlickering(nikku_h);
+    }
 
     nikku_b.scale.set(2, 2);
     nikku_b.updateHitbox();

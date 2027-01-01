@@ -64,7 +64,7 @@ function initCharConfig(?charType:Int = 0, ?char:Character = null) {
         return;
     }
 
-    charJson[charType] = Json.parse(File.getContent(Paths.modFolders(charArray[charType].dir)));
+    charJson[charType] = Json.parse(Paths.getTextFromFile(charArray[charType].dir));
 
     if (charJson[charType] != null && charJson[charType].type != 1) {
         if (tweens[charType] != null && tweens[charType].active) tweens[charType].cancel();

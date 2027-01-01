@@ -1,6 +1,6 @@
 import tjson.TJSON as Json;
 
-var stageData:Dynamic = Json.parse(File.getContent(Paths.modFolders(getVar('stageConfigJson'))));
+var stageData:Dynamic = Json.parse(Paths.getTextFromFile(getVar('stageConfigJson')));
 
 var isCameraOnForcedPos:Bool = false;
 
@@ -50,17 +50,17 @@ function onUpdatePost() {
 	if (isCameraOnForcedPos || game.isDead) return;
 
 	if (game.gf != null && gfSection) {
-		if (game.gf.getAnimationName().indexOf('sing') == -1) FlxG.camera.targetOffset.set(0, 0);
+		updatePoseCameraOffset(2, game.gf);
 
 		return if (getVar('updateCamera')) setMoveCamera(2);
 	}
 
 	if (!mustHitSection) {
-		if (game.dad.getAnimationName().indexOf('sing') == -1) FlxG.camera.targetOffset.set(0, 0);
+		updatePoseCameraOffset(1, game.dad);
 
 		if (getVar('updateCamera')) setMoveCamera(1);
 	} else {
-		if (game.boyfriend.getAnimationName().indexOf('sing') == -1) FlxG.camera.targetOffset.set(0, 0);
+		updatePoseCameraOffset(0, game.boyfriend);
 
 		if (getVar('updateCamera')) setMoveCamera();
 	}
@@ -134,6 +134,20 @@ function moveOffsetCamera(?charType:Int = 0, ?note:Note = null) {
 
 	FlxG.camera.targetOffset.x = (note.noteData == 0 ? -cam[charType].target_offset ?? 0 : (note.noteData == 3 ? cam[charType].target_offset ?? 0 : 0));
 	FlxG.camera.targetOffset.y = (note.noteData == 1 ? cam[charType].target_offset ?? 0 : (note.noteData == 2 ? -cam[charType].target_offset ?? 0 : 0));
+}
+
+function updatePoseCameraOffset(charType:Int, character:Character) {
+	var animation:String = character.getAnimationName();
+	var targetOffset:Float = cam[charType].target_offset ?? 0;
+	var x:Float = 0;
+	var y:Float = 0;
+
+	if (animation.indexOf('singLEFT') == 0) x = -targetOffset;
+	else if (animation.indexOf('singRIGHT') == 0) x = targetOffset;
+	else if (animation.indexOf('singDOWN') == 0) y = targetOffset;
+	else if (animation.indexOf('singUP') == 0) y = -targetOffset;
+
+	FlxG.camera.targetOffset.set(x, y);
 }
 
 function setSectionZoom() {

@@ -3,7 +3,7 @@ import flixel.util.FlxGradient;
 
 var dir:String = 'menus/skins/';
 
-var settingsData:Dynamic = Json.parse(File.getContent(Paths.modFolders('data/settings.json')));
+var settingsData:Dynamic = Json.parse(Paths.getTextFromFile('data/settings.json'));
 var charType:Array<String> = [];
 
 for (data in settingsData) {

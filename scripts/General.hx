@@ -109,6 +109,8 @@ function onCreate() {
 }
 
 function onCreatePost() {
+	game.camZooming = true;
+
 	FlxG.cameras.remove(game.camGame, false);
 	FlxG.cameras.add(game.camGame);
 
